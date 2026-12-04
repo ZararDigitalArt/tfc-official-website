@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#073d2d"><title>TFC Admin Login</title>
+<style>
+:root{--g:#073d2d;--gold:#d7b65b;--bg:#f4f6f2}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:20px;background:var(--bg);color:#1d2b24;font:16px Arial,sans-serif;display:grid;place-items:center}
+.panel{width:min(100%,460px);background:#fff;border:1px solid #e0e8e1;border-radius:18px;padding:28px;box-shadow:0 12px 36px #092d1b18}
+.crest{width:62px;height:62px;border-radius:15px;background:var(--g);color:var(--gold);display:grid;place-items:center;font-weight:800;font-size:23px;margin-bottom:18px}
+h1{margin:0 0 8px;color:var(--g)}p{color:#627067;line-height:1.55}
+label{display:block;font-weight:700;margin:17px 0 7px}input{width:100%;padding:13px;border:1px solid #cbd7ce;border-radius:9px;font-size:16px}
+button{width:100%;padding:13px;border:0;border-radius:9px;background:var(--g);color:#fff;font-size:16px;font-weight:700;margin-top:18px;cursor:pointer}
+button.secondary{background:#eaf1eb;color:var(--g)}button:disabled{opacity:.6;cursor:wait}
+#status{margin-top:16px;padding:12px;border-radius:9px;background:#f2f5f2;color:#34463b;white-space:pre-wrap;overflow-wrap:anywhere}
+#dashboard{display:none}.pill{display:inline-block;padding:6px 12px;background:#e8f3eb;color:var(--g);font-weight:700;border-radius:30px}
+a{color:#0b6045;font-weight:700}.small{font-size:13px}
+</style></head>
+<body><main class="panel">
+<div class="crest">TFC</div>
+<section id="login"><h1>TFC Admin</h1><p>Sign in using your TFC Supabase account.</p>
+<form id="loginForm"><label for="email">Email address</label><input id="email" type="email" autocomplete="username" required>
+<label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
+<button id="loginButton" type="submit">Sign in</button></form>
+<div id="status" role="status">Only an account with the admin role can enter this page.</div></section>
+<section id="dashboard"><h1>TFC Admin Dashboard</h1><p>Signed in as: <strong id="accountName"></strong></p>
+<p>Verified access: <span class="pill">ADMIN</span></p>
+<p>Your administrator role has been checked against the <code>public.profiles</code> table.</p>
+<p class="small">This is the sign-in and role-checking foundation. Club, player, transfer and registration management modules need their database tables and security policies configured next.</p>
+<button id="signOutButton" class="secondary" type="button">Sign out</button></section>
+<p class="small" style="margin-top:22px"><a href="./index.html">← Back to TFC Official Website</a></p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL="https://pxbofdxromltufnqqlpe.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_gaULe8_ZQQ12QxN6-rK0bQ_zeud";
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const login=document.getElementById("login"),dashboard=document.getElementById("dashboard"),statusBox=document.getElementById("status"),loginButton=document.getElementById("loginButton");
+function status(message){statusBox.textContent=message}
+async function verifyAdmin(user){
+ status("Checking administrator permissions…");
+ const {data:profile,error}=await sb.from("profiles").select("role,full_name").eq("id",user.id).maybeSingle();
+ if(error){status("Profile check failed. Check the profiles SELECT policy for authenticated users. "+error.message);return}
+ if(!profile||profile.role!=="admin"){await sb.auth.signOut();status("Access denied: this account does not have the admin role.");return}
+ document.getElementById("accountName").textContent=profile.full_name||user.email||"TFC Administrator";
+ login.style.display="none";dashboard.style.display="block";
+}
+document.getElementById("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();loginButton.disabled=true;status("Signing in…");
+ const {data,error}=await sb.auth.signInWithPassword({email:document.getElementById("email").value.trim(),password:document.getElementById("password").value});
+ if(error)status("Sign-in failed: "+error.message);else await verifyAdmin(data.user);
+ loginButton.disabled=false;
+});
+document.getElementById("signOutButton").addEventListener("click",async()=>{
+ await sb.auth.signOut();dashboard.style.display="none";login.style.display="block";document.getElementById("password").value="";status("You have signed out.");
+});
+(async()=>{const {data,error}=await sb.auth.getSession();if(error)status(error.message);else if(data.session)await verifyAdmin(data.session.user)})();
+</script></body></html>
