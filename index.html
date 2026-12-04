@@ -4,121 +4,439 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tandlianwala Football Committee | TFC</title>
+<meta name="theme-color" content="#073d2d">
+<meta name="description" content="Official website of Tandlianwala Football Committee">
+<title>TFC | Tandlianwala Football Committee</title>
 
 <style>
+:root {
+  --green: #073d2d;
+  --green2: #075b40;
+  --gold: #d8b83f;
+  --light: #f4f7f4;
+  --dark: #10251e;
+  --white: #ffffff;
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: Arial, sans-serif;
-  background: #f5f7f4;
-  color: #183c2c;
+  background: var(--light);
+  color: var(--dark);
+  line-height: 1.7;
 }
-header {
-  background: #063e2c;
-  color: white;
-  padding: 20px;
-  border-bottom: 5px solid #d6b63c;
-}
-.nav {
-  max-width: 1100px;
-  margin: auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-}
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.crest {
-  border: 2px solid #d6b63c;
-  color: #e6c84d;
-  padding: 12px;
-  border-radius: 14px;
-  font-size: 24px;
-  font-weight: bold;
-}
-nav a {
-  color: white;
+
+a {
   text-decoration: none;
-  margin: 8px;
+  color: inherit;
 }
+
 button {
-  background: #d6b63c;
-  border: 0;
-  padding: 12px 20px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+header {
+  background: var(--green);
+  color: white;
+  border-bottom: 5px solid var(--gold);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header-main {
+  max-width: 1200px;
+  margin: auto;
+  padding: 18px 25px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.logo {
+  width: 85px;
+  height: 85px;
+  border: 3px solid var(--gold);
+  border-radius: 18px 18px 28px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--gold);
+  font-weight: bold;
+  font-size: 27px;
+  position: relative;
+}
+
+.logo small {
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.brand h1 {
+  font-size: 25px;
+  line-height: 1.3;
+}
+
+.brand p {
+  color: #e6d58b;
+  font-size: 14px;
+}
+
+nav {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 20px 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  font-weight: bold;
+  transition: .2s;
+}
+
+nav a:hover {
+  color: var(--gold);
+}
+
+.lang-btn {
+  background: var(--gold);
+  color: #17251d;
+  border: none;
+  border-radius: 9px;
+  padding: 10px 20px;
+  font-weight: bold;
+  font-size: 15px;
+}
+
+.hero {
+  min-height: 570px;
+  padding: 100px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+  background:
+    radial-gradient(circle at 50% 20%, #16865d, transparent 60%),
+    linear-gradient(135deg, #075239, #063d2d);
+}
+
+.hero-content {
+  max-width: 850px;
+}
+
+.hero-tag {
+  color: var(--gold);
+  letter-spacing: 6px;
+  font-weight: bold;
+  margin-bottom: 22px;
+}
+
+.hero h2 {
+  font-size: clamp(36px, 6vw, 65px);
+  margin-bottom: 22px;
+  line-height: 1.2;
+}
+
+.hero p {
+  font-size: 20px;
+  color: #e9f5ee;
+  margin-bottom: 32px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 13px 27px;
+  background: var(--gold);
+  color: #13251c;
   border-radius: 8px;
   font-weight: bold;
-  cursor: pointer;
+  margin: 6px;
+  border: 2px solid var(--gold);
+  transition: .2s;
 }
-.hero {
-  text-align: center;
-  padding: 100px 20px;
-  background: linear-gradient(135deg,#075638,#08734a);
+
+.btn:hover {
+  background: transparent;
+  color: var(--gold);
+}
+
+.btn-outline {
+  background: transparent;
   color: white;
+  border-color: white;
 }
-.hero h1 {
-  font-size: 42px;
-  margin: 20px 0;
-}
-.hero p {
-  font-size: 18px;
-  line-height: 1.8;
-  max-width: 700px;
-  margin: auto;
-}
-section {
-  max-width: 1100px;
-  margin: auto;
-  padding: 65px 20px;
-}
-h2 {
-  text-align: center;
-  margin-bottom: 25px;
-  color: #075638;
-}
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-  gap: 20px;
-}
-.card {
+
+.btn-outline:hover {
   background: white;
-  padding: 28px;
-  border-radius: 12px;
-  box-shadow: 0 3px 15px #00000012;
+  color: var(--green);
+}
+
+section {
+  padding: 75px 20px;
+  scroll-margin-top: 160px;
+}
+
+.container {
+  max-width: 1150px;
+  margin: auto;
+}
+
+.section-title {
   text-align: center;
+  color: var(--green);
+  font-size: 34px;
+  margin-bottom: 15px;
 }
-.card h3 {
-  margin-bottom: 12px;
-  color: #075638;
+
+.section-subtitle {
+  text-align: center;
+  color: #66756d;
+  max-width: 700px;
+  margin: 0 auto 40px;
 }
+
 .about {
   text-align: center;
-  line-height: 2;
+  background: white;
 }
-.contact {
-  background: #e8efe9;
-  border-radius: 15px;
+
+.about-text {
+  max-width: 850px;
+  margin: auto;
+  font-size: 19px;
+  color: #40584a;
+}
+
+.stats {
+  background: var(--green);
+  color: white;
+  padding: 50px 20px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  max-width: 1000px;
+  margin: auto;
   text-align: center;
 }
-footer {
-  background: #063e2c;
+
+.stat h3 {
+  color: var(--gold);
+  font-size: 30px;
+}
+
+.stat p {
+  font-size: 15px;
+}
+
+.clubs {
+  background: var(--light);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.card {
+  background: white;
+  padding: 28px 22px;
+  border-radius: 14px;
+  text-align: center;
+  border-bottom: 4px solid var(--gold);
+  box-shadow: 0 5px 20px rgba(0,0,0,.06);
+  transition: .25s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card-icon {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--gold);
+  display: grid;
+  place-items: center;
+  font-size: 27px;
+}
+
+.card h3 {
+  color: var(--green);
+  margin-bottom: 10px;
+  font-size: 21px;
+}
+
+.card p {
+  color: #68776e;
+  font-size: 15px;
+  margin-bottom: 16px;
+}
+
+.card a {
+  color: #08704c;
+  font-weight: bold;
+}
+
+.tournaments {
+  background: white;
+}
+
+.notice {
+  max-width: 750px;
+  margin: auto;
+  background: #edf4ef;
+  border-left: 5px solid var(--gold);
+  padding: 28px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.players {
+  background: #e9f0eb;
+}
+
+.join {
+  background: linear-gradient(135deg, #075239, #063d2d);
   color: white;
   text-align: center;
-  padding: 25px;
-  border-top: 4px solid #d6b63c;
 }
-.urdu {
-  display: none;
+
+.join .section-title {
+  color: white;
+}
+
+.join p {
+  max-width: 650px;
+  margin: 0 auto 25px;
+  color: #e2eee6;
+}
+
+.contact {
+  background: white;
+  text-align: center;
+}
+
+.contact-box {
+  max-width: 700px;
+  margin: auto;
+  padding: 30px;
+  border: 1px solid #dce5de;
+  border-radius: 14px;
+}
+
+footer {
+  background: #052b20;
+  color: white;
+  padding: 35px 20px;
+  text-align: center;
+}
+
+footer strong {
+  color: var(--gold);
+}
+
+footer p {
+  margin: 8px;
+  font-size: 14px;
+}
+
+.footer-line {
+  border: 0;
+  border-top: 1px solid #456456;
+  margin: 20px auto;
+  max-width: 800px;
+}
+
+[dir="rtl"] body {
+  font-family: Arial, sans-serif;
+}
+
+[dir="rtl"] .about-text,
+[dir="rtl"] .notice {
   direction: rtl;
+}
+
+@media(max-width: 750px) {
+  .header-main {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .logo {
+    width: 68px;
+    height: 68px;
+    font-size: 22px;
+  }
+
+  .brand h1 {
+    font-size: 19px;
+  }
+
+  .brand p {
+    font-size: 12px;
+  }
+
+  nav {
+    gap: 15px;
+    padding: 0 10px 14px;
+    font-size: 14px;
+  }
+
+  .hero {
+    min-height: 490px;
+    padding: 70px 18px;
+  }
+
+  .hero p {
+    font-size: 17px;
+  }
+
+  section {
+    padding: 55px 17px;
+  }
+
+  .section-title {
+    font-size: 29px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+}
+
+@media(min-width: 751px) and (max-width: 950px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 </style>
 </head>
@@ -126,104 +444,335 @@ footer {
 <body>
 
 <header>
-<div class="nav">
-  <div class="logo">
-    <div class="crest">TFC</div>
-    <div>
-      <h2 style="color:#fff;margin:0">Tandlianwala Football Committee</h2>
-      <small>Official Football Organization</small>
+  <div class="header-main">
+    <div class="logo">
+      <span>★ ★ ★</span>
+      TFC
+      <small>FOOTBALL</small>
+    </div>
+
+    <div class="brand">
+      <h1 data-en="Tandlianwala Football Committee"
+          data-ur="تاندلیانوالہ فٹبال کمیٹی">
+        Tandlianwala Football Committee
+      </h1>
+      <p data-en="Official Football Organization"
+         data-ur="آفیشل فٹبال تنظیم">
+        Official Football Organization
+      </p>
     </div>
   </div>
 
   <nav>
-    <a href="#home">Home</a>
-    <a href="#about">About</a>
-    <a href="#clubs">Clubs</a>
-    <a href="#contact">Contact</a>
-    <button onclick="toggleLanguage()">اردو</button>
+    <a href="#home" data-en="Home" data-ur="ہوم">Home</a>
+    <a href="#about" data-en="About" data-ur="تعارف">About</a>
+    <a href="#clubs" data-en="Clubs" data-ur="کلبز">Clubs</a>
+    <a href="#tournaments" data-en="Tournaments" data-ur="ٹورنامنٹس">Tournaments</a>
+    <a href="#players" data-en="Players" data-ur="کھلاڑی">Players</a>
+    <a href="#contact" data-en="Contact" data-ur="رابطہ">Contact</a>
+    <button class="lang-btn" id="languageBtn" onclick="toggleLanguage()">اردو</button>
   </nav>
-</div>
 </header>
 
-<div class="hero" id="home">
-  <p style="color:#e6c84d;letter-spacing:4px">
-    TFC OFFICIAL WEBSITE
-  </p>
-  <h1>Welcome to TFC</h1>
-  <p>
-    Promoting Football, Developing Talent and
-    Building a Strong Football Community in
-    Tandlianwala.
-  </p>
-</div>
+<main>
 
-<section id="about">
-  <h2 class="english">About TFC</h2>
-  <h2 class="urdu">ٹی ایف سی کے بارے میں</h2>
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-tag" data-en="TFC OFFICIAL WEBSITE"
+         data-ur="ٹی ایف سی آفیشل ویب سائٹ">
+      TFC OFFICIAL WEBSITE
+    </div>
 
-  <div class="about english">
-    <p>
-      Tandlianwala Football Committee is dedicated
-      to promoting football, supporting local clubs,
-      developing young talent and organizing
-      professional football activities.
+    <h2 data-en="Welcome to TFC"
+        data-ur="ٹی ایف سی میں خوش آمدید">
+      Welcome to TFC
+    </h2>
+
+    <p data-en="Promoting Football, Developing Talent and Building a Strong Football Community in Tandlianwala."
+       data-ur="فٹبال کا فروغ، نئے ٹیلنٹ کی ترقی اور تاندلیانوالہ میں ایک مضبوط فٹبال کمیونٹی کی تعمیر۔">
+      Promoting Football, Developing Talent and Building a Strong Football Community in Tandlianwala.
+    </p>
+
+    <a href="#about" class="btn" data-en="Discover TFC" data-ur="ٹی ایف سی کے بارے میں">
+      Discover TFC
+    </a>
+
+    <a href="#clubs" class="btn btn-outline"
+       data-en="Explore Clubs" data-ur="کلبز دیکھیں">
+      Explore Clubs
+    </a>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="container">
+    <h2 class="section-title" data-en="About TFC" data-ur="ٹی ایف سی کا تعارف">
+      About TFC
+    </h2>
+
+    <p class="section-subtitle"
+       data-en="Our mission and vision"
+       data-ur="ہمارا مشن اور وژن">
+      Our mission and vision
+    </p>
+
+    <p class="about-text"
+       data-en="Tandlianwala Football Committee is dedicated to promoting football, supporting local clubs, developing young talent and organizing professional football activities. Our vision is to build a strong, organized and disciplined football community."
+       data-ur="تاندلیانوالہ فٹبال کمیٹی فٹبال کے فروغ، مقامی کلبوں کی معاونت، نوجوان ٹیلنٹ کی ترقی اور منظم فٹبال سرگرمیوں کے انعقاد کے لیے کام کرتی ہے۔ ہمارا وژن ایک مضبوط، منظم اور بااصول فٹبال کمیونٹی کی تعمیر ہے۔">
+      Tandlianwala Football Committee is dedicated to promoting football, supporting local clubs, developing young talent and organizing professional football activities. Our vision is to build a strong, organized and disciplined football community.
     </p>
   </div>
+</section>
 
-  <div class="about urdu">
-    <p>
-      تاندلیانوالہ فٹ بال کمیٹی کا مقصد فٹ بال کا فروغ،
-      مقامی کلبوں کی سرپرستی، نوجوان کھلاڑیوں کی
-      تربیت اور کھیلوں کی سرگرمیوں کو منظم کرنا ہے۔
+<section class="stats">
+  <div class="stats-grid">
+    <div class="stat">
+      <h3> TFC </h3>
+      <p data-en="Football Committee"
+         data-ur="فٹبال کمیٹی">
+        Football Committee
+      </p>
+    </div>
+
+    <div class="stat">
+      <h3>11-A-SIDE</h3>
+      <p data-en="Football Development"
+         data-ur="فٹبال کی ترقی">
+        Football Development
+      </p>
+    </div>
+
+    <div class="stat">
+      <h3>UNITY</h3>
+      <p data-en="Stronger Together"
+         data-ur="اتحاد میں طاقت">
+        Stronger Together
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="clubs" id="clubs">
+  <div class="container">
+    <h2 class="section-title" data-en="Clubs & Membership"
+        data-ur="کلبز اور ممبرشپ">
+      Clubs & Membership
+    </h2>
+
+    <p class="section-subtitle"
+       data-en="A platform for football clubs in Tandlianwala"
+       data-ur="تاندلیانوالہ کے فٹبال کلبوں کے لیے ایک پلیٹ فارم">
+      A platform for football clubs in Tandlianwala
     </p>
+
+    <div class="grid">
+      <div class="card">
+        <div class="card-icon">⚽</div>
+        <h3 data-en="Club Registration" data-ur="کلب رجسٹریشن">
+          Club Registration
+        </h3>
+        <p data-en="Information about club registration and membership."
+           data-ur="کلب رجسٹریشن اور ممبرشپ سے متعلق معلومات۔">
+          Information about club registration and membership.
+        </p>
+        <a href="#contact" data-en="Contact Committee"
+           data-ur="کمیٹی سے رابطہ">Contact Committee</a>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">👤</div>
+        <h3 data-en="Player Registration" data-ur="پلیئر رجسٹریشن">
+          Player Registration
+        </h3>
+        <p data-en="Player records and registration information."
+           data-ur="کھلاڑیوں کے ریکارڈ اور رجسٹریشن کی معلومات۔">
+          Player records and registration information.
+        </p>
+        <a href="#contact" data-en="Contact Committee"
+           data-ur="کمیٹی سے رابطہ">Contact Committee</a>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🔄</div>
+        <h3 data-en="Player Transfers" data-ur="پلیئر ٹرانسفر">
+          Player Transfers
+        </h3>
+        <p data-en="Official player transfer and approval process."
+           data-ur="کھلاڑیوں کے آفیشل ٹرانسفر اور منظوری کا نظام۔">
+          Official player transfer and approval process.
+        </p>
+        <a href="#contact" data-en="Contact Committee"
+           data-ur="کمیٹی سے رابطہ">Contact Committee</a>
+      </div>
+    </div>
   </div>
 </section>
 
-<section id="clubs">
-  <h2>Our Activities</h2>
-  <div class="cards">
-    <div class="card">
-      <h3>Football Clubs</h3>
-      <p>Supporting registered football clubs.</p>
-    </div>
-    <div class="card">
-      <h3>Tournaments</h3>
-      <p>Organizing local football competitions.</p>
-    </div>
-    <div class="card">
-      <h3>Player Development</h3>
-      <p>Promoting young football talent.</p>
-    </div>
-    <div class="card">
-      <h3>Referees</h3>
-      <p>Supporting fair and professional football.</p>
+<section class="tournaments" id="tournaments">
+  <div class="container">
+    <h2 class="section-title"
+        data-en="Tournaments & Events"
+        data-ur="ٹورنامنٹس اور تقریبات">
+      Tournaments & Events
+    </h2>
+
+    <p class="section-subtitle"
+       data-en="Football competitions and community activities"
+       data-ur="فٹبال مقابلے اور کمیونٹی سرگرمیاں">
+      Football competitions and community activities
+    </p>
+
+    <div class="notice">
+      <h3 data-en="Tournament Updates"
+          data-ur="ٹورنامنٹ کی تازہ معلومات">
+        Tournament Updates
+      </h3>
+      <p data-en="Official tournament schedules, fixtures and results will be published here."
+         data-ur="آفیشل ٹورنامنٹ شیڈول، فکسچر اور نتائج یہاں شائع کیے جائیں گے۔">
+        Official tournament schedules, fixtures and results will be published here.
+      </p>
     </div>
   </div>
 </section>
 
-<section id="contact" class="contact">
-  <h2>Contact TFC</h2>
-  <p>Tandlianwala, Faisalabad, Punjab, Pakistan</p>
-  <p>Official Website of Tandlianwala Football Committee</p>
+<section class="players" id="players">
+  <div class="container">
+    <h2 class="section-title"
+        data-en="Players & Development"
+        data-ur="کھلاڑی اور ترقی">
+      Players & Development
+    </h2>
+
+    <p class="section-subtitle"
+       data-en="Building opportunities for young football talent"
+       data-ur="نوجوان فٹبال ٹیلنٹ کے لیے مواقع پیدا کرنا">
+      Building opportunities for young football talent
+    </p>
+
+    <div class="grid">
+      <div class="card">
+        <div class="card-icon">🏆</div>
+        <h3 data-en="Player Records" data-ur="کھلاڑیوں کا ریکارڈ">
+          Player Records
+        </h3>
+        <p data-en="Organized player profiles and official records."
+           data-ur="کھلاڑیوں کے منظم پروفائلز اور آفیشل ریکارڈ۔">
+          Organized player profiles and official records.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🪪</div>
+        <h3 data-en="Player ID Cards" data-ur="پلیئر شناختی کارڈ">
+          Player ID Cards
+        </h3>
+        <p data-en="Official identification system for registered players."
+           data-ur="رجسٹرڈ کھلاڑیوں کے لیے آفیشل شناختی نظام۔">
+          Official identification system for registered players.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">⚽</div>
+        <h3 data-en="Youth Development" data-ur="نوجوانوں کی ترقی">
+          Youth Development
+        </h3>
+        <p data-en="Encouraging young players and grassroots football."
+           data-ur="نوجوان کھلاڑیوں اور بنیادی سطح کے فٹبال کی حوصلہ افزائی۔">
+          Encouraging young players and grassroots football.
+        </p>
+      </div>
+    </div>
+  </div>
 </section>
+
+<section class="join">
+  <div class="container">
+    <h2 class="section-title"
+        data-en="Be Part of TFC"
+        data-ur="ٹی ایف سی کا حصہ بنیں">
+      Be Part of TFC
+    </h2>
+
+    <p data-en="Together we can develop football, support our clubs and create opportunities for the next generation."
+       data-ur="ہم مل کر فٹبال کو ترقی دے سکتے ہیں، اپنے کلبوں کی مدد کر سکتے ہیں اور نئی نسل کے لیے مواقع پیدا کر سکتے ہیں۔">
+      Together we can develop football, support our clubs and create opportunities for the next generation.
+    </p>
+
+    <a href="#contact" class="btn"
+       data-en="Get in Touch"
+       data-ur="رابطہ کریں">
+      Get in Touch
+    </a>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container">
+    <h2 class="section-title"
+        data-en="Contact TFC"
+        data-ur="ٹی ایف سی سے رابطہ">
+      Contact TFC
+    </h2>
+
+    <p class="section-subtitle"
+       data-en="For official information, club membership and football activities."
+       data-ur="آفیشل معلومات، کلب ممبرشپ اور فٹبال سرگرمیوں کے لیے رابطہ کریں۔">
+      For official information, club membership and football activities.
+    </p>
+
+    <div class="contact-box">
+      <h3 data-en="Tandlianwala Football Committee"
+          data-ur="تاندلیانوالہ فٹبال کمیٹی">
+        Tandlianwala Football Committee
+      </h3>
+
+      <p data-en="Tandlianwala, Punjab, Pakistan"
+         data-ur="تاندلیانوالہ، پنجاب، پاکستان">
+        Tandlianwala, Punjab, Pakistan
+      </p>
+
+      <p data-en="Official contact details will be added here."
+         data-ur="آفیشل رابطہ کی تفصیلات یہاں شامل کی جائیں گی۔">
+        Official contact details will be added here.
+      </p>
+    </div>
+  </div>
+</section>
+
+</main>
 
 <footer>
-  <p>© 2026 Tandlianwala Football Committee (TFC)</p>
-  <p>All Rights Reserved.</p>
+  <strong>TFC | Tandlianwala Football Committee</strong>
+  <hr class="footer-line">
+  <p data-en="Promoting Football • Developing Talent • Building Community"
+     data-ur="فٹبال کا فروغ • ٹیلنٹ کی ترقی • کمیونٹی کی تعمیر">
+    Promoting Football • Developing Talent • Building Community
+  </p>
+  <p>© <span id="year"></span> TFC. All Rights Reserved.</p>
 </footer>
 
 <script>
+let currentLanguage = "en";
+
 function toggleLanguage() {
-  document.querySelectorAll('.english').forEach(el => {
-    el.style.display =
-      el.style.display === 'none' ? '' : 'none';
+  currentLanguage = currentLanguage === "en" ? "ur" : "en";
+
+  document.documentElement.lang = currentLanguage;
+  document.documentElement.dir =
+    currentLanguage === "ur" ? "rtl" : "ltr";
+
+  document.querySelectorAll("[data-en]").forEach(element => {
+    element.textContent =
+      element.getAttribute("data-" + currentLanguage);
   });
 
-  document.querySelectorAll('.urdu').forEach(el => {
-    el.style.display =
-      el.style.display === 'block' ? 'none' : 'block';
-  });
+  document.getElementById("languageBtn").textContent =
+    currentLanguage === "en" ? "اردو" : "English";
 }
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
 </script>
 
 </body>
