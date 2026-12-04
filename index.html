@@ -1,185 +1,742 @@
+
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#073d2d">
-  <meta name="description" content="Official website of Tandlianwala Football Committee">
-  <title>TFC | Tandlianwala Football Committee</title>
-  <style>
-    :root{--green:#073d2d;--green2:#075b40;--gold:#d8b83f;--light:#f4f7f4;--dark:#10251e;--white:#fff;--muted:#64746b;--line:#dce5de}
-    *{box-sizing:border-box;margin:0;padding:0}
-    html{scroll-behavior:smooth;scroll-padding-top:150px}
-    body{font-family:Arial,sans-serif;background:var(--light);color:var(--dark);line-height:1.65}
-    a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}
-    button,a.btn{cursor:pointer}
-    .wrap{width:min(1150px,calc(100% - 36px));margin:auto}
-    header{position:sticky;top:0;z-index:20;background:var(--green);color:#fff;border-bottom:4px solid var(--gold);box-shadow:0 5px 20px #0002}
-    .head{max-width:1200px;margin:auto;padding:14px 22px 10px;display:flex;align-items:center;gap:16px}
-    .crest{width:74px;height:74px;flex:none;border:3px solid var(--gold);border-radius:17px 17px 25px 25px;display:grid;place-content:center;text-align:center;color:var(--gold);font-weight:800;font-size:25px;line-height:1.1}
-    .crest small{font-size:9px;letter-spacing:2px}
-    .brand h1{font-size:clamp(18px,3vw,26px);line-height:1.2}.brand p{color:#e6d58b;font-size:13px}
-    nav{max-width:1200px;margin:auto;padding:0 16px 13px;display:flex;align-items:center;justify-content:center;gap:19px;flex-wrap:wrap}
-    nav a{font-weight:700;font-size:14px;padding:5px 0}nav a:hover{color:var(--gold)}
-    .lang{background:var(--gold);border:0;border-radius:8px;padding:9px 17px;font-weight:800;color:#17251d}
-    .hero{min-height:500px;padding:85px 18px;display:grid;place-items:center;text-align:center;color:#fff;background:radial-gradient(circle at 50% 15%,#16865d,transparent 58%),linear-gradient(135deg,#075239,#063d2d)}
-    .hero-inner{max-width:850px}.tag{color:var(--gold);font-weight:800;letter-spacing:5px;margin-bottom:18px}
-    .hero h2{font-size:clamp(38px,7vw,66px);line-height:1.15;margin-bottom:20px}.hero p{font-size:clamp(17px,2.5vw,21px);color:#e9f5ee;margin:0 auto 26px}
-    .btn{display:inline-block;border:2px solid var(--gold);border-radius:8px;padding:11px 22px;margin:5px;background:var(--gold);color:#13251c;font-weight:800}
-    .btn.outline{background:transparent;color:#fff;border-color:#fff}.btn:hover{filter:brightness(.94)}
-    section{padding:68px 0}.title{text-align:center;color:var(--green);font-size:clamp(27px,4vw,35px);margin-bottom:8px}
-    .sub{text-align:center;color:var(--muted);max-width:720px;margin:0 auto 32px}
-    .about{background:#fff;text-align:center}.about-copy{max-width:850px;margin:auto;color:#40584a;font-size:18px}
-    .stats{background:var(--green);color:#fff;padding:40px 0}.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center}
-    .stat strong{display:block;color:var(--gold);font-size:28px}.stat span{font-size:14px}
-    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-    .card{background:#fff;padding:25px 22px;border-radius:13px;text-align:center;border-bottom:4px solid var(--gold);box-shadow:0 5px 20px #0000000b}
-    .ico{width:58px;height:58px;margin:0 auto 13px;border-radius:50%;background:var(--green);color:var(--gold);display:grid;place-items:center;font-size:25px}
-    .card h3{color:var(--green);margin-bottom:7px}.card p{color:var(--muted);font-size:14px;margin-bottom:13px}
-    .text-link{color:#08704c;font-weight:800}
-    .soft{background:#e9f0eb}.notice{max-width:780px;margin:auto;background:#edf4ef;border-left:5px solid var(--gold);padding:25px;border-radius:9px;text-align:center}
-    .join{background:linear-gradient(135deg,#075239,#063d2d);color:#fff;text-align:center}.join .title{color:#fff}.join p{max-width:680px;margin:0 auto 20px;color:#e2eee6}
-    .contact-panel{max-width:760px;margin:auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px;text-align:center}
-    footer{background:#052b20;color:#fff;padding:32px 18px;text-align:center}footer strong{color:var(--gold)}footer p{font-size:13px;margin-top:8px}.rule{border:0;border-top:1px solid #456456;margin:18px auto;max-width:800px}
-    .form-area{background:#fff}.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;text-align:left}
-    .field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:13px;font-weight:800;color:#33483c}
-    input,select,textarea{width:100%;border:1px solid #cbd8ce;border-radius:8px;padding:11px 12px;background:#fff;color:#17251d;outline:none}
-    input:focus,select:focus,textarea:focus{border-color:#08704c;box-shadow:0 0 0 3px #08704c18}textarea{min-height:105px;resize:vertical}
-    .form-actions{text-align:center;margin-top:18px}.hint{font-size:12px;color:#718078;margin-top:12px;text-align:center}
-    .status{display:none;margin:15px auto 0;padding:10px;border-radius:8px;background:#e8f5eb;color:#175b35;text-align:center}
-    [dir=rtl] body{font-family:Arial,sans-serif}[dir=rtl] .about-copy,[dir=rtl] .notice,[dir=rtl] .form-area{text-align:right}
-    [dir=rtl] .notice{border-left:0;border-right:5px solid var(--gold)}
-    @media(max-width:760px){.head{padding:12px}.crest{width:62px;height:62px;font-size:21px}.brand h1{font-size:18px}nav{gap:12px;font-size:13px}.hero{min-height:440px}.cards{grid-template-columns:1fr}.stats-grid{grid-template-columns:1fr;gap:18px}section{padding:52px 0}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#073d2d">
+<meta name="description" content="Official website of Tandlianwala Football Committee">
+<title>TFC | Tandlianwala Football Committee</title>
+
+<style>
+:root{
+  --green:#073d2d;
+  --green2:#0b6045;
+  --green3:#0e7855;
+  --gold:#d7b65b;
+  --gold2:#f0d98c;
+  --white:#fff;
+  --cream:#f7f6f0;
+  --ink:#17251f;
+  --muted:#65736c;
+  --line:#e4e8e3;
+  --shadow:0 12px 35px rgba(4,35,25,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  line-height:1.65;
+}
+body[dir="rtl"]{font-family:Arial,Tahoma,sans-serif}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.container{width:min(1160px,calc(100% - 36px));margin:auto}
+.topbar{background:#04271d;color:#e9e9e2;font-size:13px;padding:8px 0}
+.topbar .container{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.topbar strong{color:var(--gold2)}
+header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(7,61,45,.97);
+  backdrop-filter:blur(12px);
+  color:white;box-shadow:0 5px 20px #001b1230;
+}
+.head{
+  min-height:82px;display:flex;align-items:center;
+  justify-content:space-between;gap:18px;
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.crest{
+  width:62px;height:68px;flex:none;
+  background:linear-gradient(145deg,#f5df91,#c39a39);
+  color:var(--green);clip-path:polygon(0 0,100% 0,100% 72%,50% 100%,0 72%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-weight:900;border:2px solid white;
+}
+.crest .stars{font-size:11px;letter-spacing:3px}
+.crest b{font-size:23px;line-height:1.15}
+.crest small{font-size:7px;letter-spacing:1px}
+.brand h1{font-size:clamp(16px,2.5vw,23px);line-height:1.2}
+.brand p{font-size:11px;color:var(--gold2);letter-spacing:1.2px}
+nav{display:flex;align-items:center;gap:5px}
+nav a{
+  font-size:13px;font-weight:700;padding:10px 9px;
+  border-radius:7px;transition:.2s;color:#f5f6f3;
+}
+nav a:hover{background:#ffffff18;color:var(--gold2)}
+.head-actions{display:flex;align-items:center;gap:8px}
+.lang-btn,.menu-btn{
+  border:1px solid #ffffff55;background:transparent;color:white;
+  padding:9px 12px;border-radius:8px;font-weight:700;
+}
+.menu-btn{display:none;font-size:22px;padding:5px 12px}
+.hero{
+  min-height:540px;display:flex;align-items:center;
+  background:
+    linear-gradient(90deg,rgba(2,30,21,.94),rgba(3,48,34,.83),rgba(3,48,34,.48)),
+    url("https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1800&q=85") center/cover;
+  color:white;
+}
+.hero-content{max-width:760px;padding:85px 0}
+.eyebrow{
+  color:var(--gold2);font-size:13px;font-weight:800;
+  letter-spacing:2px;text-transform:uppercase;margin-bottom:15px;
+}
+.hero h2{font-size:clamp(36px,6vw,65px);line-height:1.1;margin-bottom:20px}
+.hero h2 span{color:var(--gold2)}
+.hero p{font-size:17px;max-width:650px;color:#e3ebe5;margin-bottom:28px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  border:0;border-radius:8px;padding:12px 20px;font-weight:800;
+  transition:.2s;gap:8px;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:var(--gold);color:#193326}
+.btn-outline{border:1px solid #ffffffa8;color:white;background:transparent}
+.btn-green{background:var(--green);color:white}
+.btn-light{background:#edf3ee;color:var(--green)}
+section{padding:76px 0}
+.section-head{text-align:center;max-width:720px;margin:0 auto 38px}
+.section-head .eyebrow{color:var(--green2);margin-bottom:8px}
+.section-head h2{font-size:clamp(27px,4vw,39px);color:var(--green);line-height:1.2}
+.section-head p{color:var(--muted);margin-top:12px}
+.stats{background:var(--green);color:white;padding:28px 0}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;text-align:center}
+.stat strong{display:block;color:var(--gold2);font-size:30px}
+.stat span{font-size:13px;color:#e0e9e3}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center}
+.about-art{
+  min-height:330px;border-radius:18px;overflow:hidden;
+  background:linear-gradient(140deg,#073d2d,#0b6045);
+  display:flex;align-items:center;justify-content:center;color:var(--gold2);
+  box-shadow:var(--shadow);position:relative;
+}
+.about-art:before,.about-art:after{
+  content:"";position:absolute;border:1px solid #d7b65b55;
+  width:230px;height:230px;border-radius:50%;
+}
+.about-art:after{width:175px;height:175px}
+.big-crest{text-align:center;z-index:1}
+.big-crest .stars{font-size:25px;letter-spacing:9px}
+.big-crest b{display:block;font-size:90px;line-height:1.1}
+.big-crest small{font-size:12px;letter-spacing:3px}
+.about-copy h3{font-size:27px;color:var(--green);margin-bottom:15px}
+.about-copy p{color:var(--muted);margin-bottom:13px}
+.feature-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.feature{background:white;border:1px solid var(--line);padding:13px;border-radius:10px;font-weight:700;color:var(--green)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{
+  background:white;border:1px solid var(--line);border-radius:14px;
+  padding:24px;box-shadow:0 5px 18px #102a1c0a;
+  transition:.2s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.card-icon{
+  width:48px;height:48px;border-radius:12px;
+  display:grid;place-items:center;background:#eaf2ec;color:var(--green);
+  font-size:24px;margin-bottom:16px;
+}
+.card h3{color:var(--green);font-size:19px;margin-bottom:9px}
+.card p{color:var(--muted);font-size:14px;margin-bottom:16px}
+.card .btn{font-size:13px;padding:10px 14px}
+.soft{background:#eef2ec}
+.tournament-card{border-top:4px solid var(--gold)}
+.status{
+  display:inline-block;padding:5px 10px;border-radius:30px;
+  background:#edf3ee;color:var(--green);font-size:11px;font-weight:800;
+  margin-bottom:12px;
+}
+.empty-note{
+  text-align:center;background:white;border:1px dashed #b9c7bb;
+  border-radius:14px;padding:28px;color:var(--muted);
+}
+.player-card{text-align:center}
+.player-avatar{
+  width:94px;height:94px;margin:0 auto 15px;border-radius:50%;
+  background:linear-gradient(145deg,#d7b65b,#f5e7b2);
+  color:var(--green);display:grid;place-items:center;font-size:35px;
+  border:5px solid #f4f0df;
+}
+.player-card h3{margin-bottom:5px}
+.player-card .role{font-size:12px;color:var(--green2);font-weight:800}
+.player-card p{margin:8px 0 0}
+.player-placeholder{font-size:12px;color:#8a958e;font-style:italic}
+.forms-wrap{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.form-card{background:white;border-radius:15px;padding:25px;border:1px solid var(--line)}
+.form-card h3{color:var(--green);font-size:21px;margin-bottom:5px}
+.form-card>p{color:var(--muted);font-size:13px;margin-bottom:20px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-size:13px;font-weight:700;color:#35463d}
+.field input,.field select,.field textarea{
+  width:100%;border:1px solid #d8e0d9;border-radius:8px;
+  padding:11px 12px;background:#fbfcfa;color:var(--ink);outline:none;
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green2);box-shadow:0 0 0 3px #0b60451a}
+.field textarea{min-height:85px;resize:vertical}
+.form-card .btn{margin-top:17px;width:100%}
+.notice{
+  background:#fff8e7;border-left:4px solid var(--gold);
+  padding:13px 15px;border-radius:7px;color:#66552c;
+  font-size:12px;margin-top:16px;
+}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.contact-box{background:var(--green);color:white;padding:30px;border-radius:15px}
+.contact-box h3{font-size:23px;color:var(--gold2);margin-bottom:15px}
+.contact-box p{color:#e1e9e3;margin:10px 0}
+.contact-box a{color:var(--gold2);text-decoration:underline}
+footer{background:#03271c;color:white;padding:36px 0 20px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px;margin-bottom:25px}
+footer h3,footer h4{color:var(--gold2);margin-bottom:12px}
+footer p,footer a{font-size:13px;color:#d3ded6}
+footer a{display:block;margin:7px 0}
+.copyright{border-top:1px solid #ffffff25;padding-top:17px;text-align:center;font-size:12px;color:#b8c8bd}
+.toast{
+  position:fixed;bottom:20px;left:50%;transform:translate(-50%,120px);
+  background:#073d2d;color:white;padding:13px 20px;border-radius:10px;
+  box-shadow:var(--shadow);z-index:500;transition:.3s;
+  max-width:90%;text-align:center;font-size:14px;
+}
+.toast.show{transform:translate(-50%,0)}
+[dir="rtl"] .notice{border-left:0;border-right:4px solid var(--gold)}
+[dir="rtl"] .contact-box{text-align:right}
+@media(max-width:950px){
+  nav{
+    display:none;position:absolute;top:82px;left:0;right:0;
+    background:var(--green);padding:14px 20px 20px;
+    flex-direction:column;align-items:stretch;border-top:1px solid #ffffff25;
+  }
+  nav.open{display:flex}
+  nav a{padding:12px}
+  .menu-btn{display:block}
+  .head{min-height:76px}
+  .cards{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+  .container{width:min(100% - 28px,1160px)}
+  .topbar .container{justify-content:center;text-align:center}
+  .brand p{font-size:9px}
+  .crest{width:52px;height:58px}
+  .crest b{font-size:20px}
+  .hero{min-height:490px;background-position:58% center}
+  .hero-content{padding:65px 0}
+  .hero p{font-size:15px}
+  section{padding:58px 0}
+  .stats-grid{grid-template-columns:repeat(2,1fr);row-gap:22px}
+  .about-grid,.forms-wrap,.contact-grid{grid-template-columns:1fr}
+  .about-art{min-height:260px}
+  .cards{grid-template-columns:1fr}
+  .feature-list{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .field.full{grid-column:auto}
+  .footer-grid{grid-template-columns:1fr}
+  .head-actions{gap:5px}
+  .lang-btn{padding:8px 9px;font-size:12px}
+}
+</style>
 </head>
+
 <body>
+<div class="topbar">
+  <div class="container">
+    <span data-en="Official platform of Tandlianwala Football Committee" data-ur="تاندلیانوالہ فٹبال کمیٹی کا آفیشل پلیٹ فارم">Official platform of Tandlianwala Football Committee</span>
+    <strong data-en="Football • Unity • Development" data-ur="فٹبال • اتحاد • ترقی">Football • Unity • Development</strong>
+  </div>
+</div>
+
 <header>
-  <div class="head">
-    <div class="crest"><span>★ ★ ★</span>TFC<small>FOOTBALL</small></div>
-    <div class="brand">
-      <h1 data-en="Tandlianwala Football Committee" data-ur="تاندلیانوالہ فٹبال کمیٹی">Tandlianwala Football Committee</h1>
-      <p data-en="Official Football Organization" data-ur="آفیشل فٹبال تنظیم">Official Football Organization</p>
+  <div class="container head">
+    <a class="brand" href="#home" aria-label="TFC Home">
+      <div class="crest">
+        <span class="stars">★ ★ ★</span>
+        <b>TFC</b>
+        <small>FOOTBALL</small>
+      </div>
+      <div>
+        <h1>Tandlianwala Football Committee</h1>
+        <p data-en="OFFICIAL FOOTBALL PLATFORM" data-ur="آفیشل فٹبال پلیٹ فارم">OFFICIAL FOOTBALL PLATFORM</p>
+      </div>
+    </a>
+
+    <nav id="mainNav">
+      <a href="#home" data-en="Home" data-ur="ہوم">Home</a>
+      <a href="#about" data-en="About" data-ur="تعارف">About</a>
+      <a href="#clubs" data-en="Clubs" data-ur="کلبز">Clubs</a>
+      <a href="#tournaments" data-en="Tournaments" data-ur="ٹورنامنٹس">Tournaments</a>
+      <a href="#players" data-en="Players" data-ur="کھلاڑی">Players</a>
+      <a href="#join" data-en="Join TFC" data-ur="شمولیت">Join TFC</a>
+      <a href="#contact" data-en="Contact" data-ur="رابطہ">Contact</a>
+    </nav>
+
+    <div class="head-actions">
+      <button class="lang-btn" id="langToggle" type="button">اردو</button>
+      <button class="menu-btn" id="menuToggle" type="button" aria-label="Open menu">☰</button>
     </div>
   </div>
-  <nav>
-    <a href="#home" data-en="Home" data-ur="ہوم">Home</a>
-    <a href="#about" data-en="About" data-ur="تعارف">About</a>
-    <a href="#clubs" data-en="Clubs" data-ur="کلبز">Clubs</a>
-    <a href="#tournaments" data-en="Tournaments" data-ur="ٹورنامنٹس">Tournaments</a>
-    <a href="#players" data-en="Players" data-ur="کھلاڑی">Players</a>
-    <a href="#register" data-en="Registration" data-ur="رجسٹریشن">Registration</a>
-    <a href="#contact" data-en="Contact" data-ur="رابطہ">Contact</a>
-    <button class="lang" id="languageBtn" type="button">اردو</button>
-  </nav>
 </header>
 
 <main>
-  <section class="hero" id="home">
-    <div class="hero-inner">
-      <div class="tag" data-en="TFC OFFICIAL WEBSITE" data-ur="ٹی ایف سی آفیشل ویب سائٹ">TFC OFFICIAL WEBSITE</div>
-      <h2 data-en="Welcome to TFC" data-ur="ٹی ایف سی میں خوش آمدید">Welcome to TFC</h2>
-      <p data-en="Promoting Football, Developing Talent and Building a Strong Football Community in Tandlianwala." data-ur="فٹبال کا فروغ، نئے ٹیلنٹ کی ترقی اور تاندلیانوالہ میں ایک مضبوط فٹبال کمیونٹی کی تعمیر۔">Promoting Football, Developing Talent and Building a Strong Football Community in Tandlianwala.</p>
-      <a href="#about" class="btn" data-en="Discover TFC" data-ur="ٹی ایف سی کے بارے میں">Discover TFC</a>
-      <a href="#clubs" class="btn outline" data-en="Explore Clubs" data-ur="کلبز دیکھیں">Explore Clubs</a>
-    </div>
-  </section>
-
-  <section class="about" id="about"><div class="wrap">
-    <h2 class="title" data-en="About TFC" data-ur="ٹی ایف سی کا تعارف">About TFC</h2>
-    <p class="sub" data-en="Our mission and vision" data-ur="ہمارا مشن اور وژن">Our mission and vision</p>
-    <p class="about-copy" data-en="Tandlianwala Football Committee is dedicated to promoting football, supporting local clubs, developing young talent and organizing professional football activities. Our vision is to build a strong, organized and disciplined football community." data-ur="تاندلیانوالہ فٹبال کمیٹی فٹبال کے فروغ، مقامی کلبوں کی معاونت، نوجوان ٹیلنٹ کی ترقی اور منظم فٹبال سرگرمیوں کے انعقاد کے لیے کام کرتی ہے۔ ہمارا وژن ایک مضبوط، منظم اور بااصول فٹبال کمیونٹی کی تعمیر ہے۔">Tandlianwala Football Committee is dedicated to promoting football, supporting local clubs, developing young talent and organizing professional football activities. Our vision is to build a strong, organized and disciplined football community.</p>
-  </div></section>
-
-  <div class="stats"><div class="wrap stats-grid">
-    <div class="stat"><strong>TFC</strong><span data-en="Football Committee" data-ur="فٹبال کمیٹی">Football Committee</span></div>
-    <div class="stat"><strong>11-A-SIDE</strong><span data-en="Football Development" data-ur="فٹبال کی ترقی">Football Development</span></div>
-    <div class="stat"><strong>UNITY</strong><span data-en="Stronger Together" data-ur="اتحاد میں طاقت">Stronger Together</span></div>
-  </div></div>
-
-  <section id="clubs"><div class="wrap">
-    <h2 class="title" data-en="Clubs & Membership" data-ur="کلبز اور ممبرشپ">Clubs & Membership</h2>
-    <p class="sub" data-en="A platform for football clubs in Tandlianwala" data-ur="تاندلیانوالہ کے فٹبال کلبوں کے لیے ایک پلیٹ فارم">A platform for football clubs in Tandlianwala</p>
-    <div class="cards">
-      <article class="card"><div class="ico">⚽</div><h3 data-en="Club Registration" data-ur="کلب رجسٹریشن">Club Registration</h3><p data-en="Apply for club registration and committee membership." data-ur="کلب رجسٹریشن اور کمیٹی ممبرشپ کے لیے درخواست دیں۔">Apply for club registration and committee membership.</p><a class="text-link" href="#register" data-en="Apply now" data-ur="درخواست دیں">Apply now</a></article>
-      <article class="card"><div class="ico">👤</div><h3 data-en="Player Registration" data-ur="پلیئر رجسٹریشن">Player Registration</h3><p data-en="Submit player details for registration and record keeping." data-ur="رجسٹریشن اور ریکارڈ کے لیے کھلاڑی کی تفصیلات جمع کروائیں۔">Submit player details for registration and record keeping.</p><a class="text-link" href="#register" data-en="Register player" data-ur="کھلاڑی رجسٹر کریں">Register player</a></article>
-      <article class="card"><div class="ico">🔄</div><h3 data-en="Player Transfers" data-ur="پلیئر ٹرانسفر">Player Transfers</h3><p data-en="Submit a player transfer request for committee review." data-ur="کمیٹی کی جانچ کے لیے پلیئر ٹرانسفر درخواست جمع کروائیں۔">Submit a player transfer request for committee review.</p><a class="text-link" href="#register" data-en="Transfer request" data-ur="ٹرانسفر درخواست">Transfer request</a></article>
-    </div>
-  </div></section>
-
-  <section class="soft" id="tournaments"><div class="wrap">
-    <h2 class="title" data-en="Tournaments & Events" data-ur="ٹورنامنٹس اور تقریبات">Tournaments & Events</h2>
-    <p class="sub" data-en="Football competitions and community activities" data-ur="فٹبال مقابلے اور کمیونٹی سرگرمیاں">Football competitions and community activities</p>
-    <div class="notice"><h3 data-en="Tournament Updates" data-ur="ٹورنامنٹ کی تازہ معلومات">Tournament Updates</h3><p data-en="Official tournament schedules, fixtures and results will be published here." data-ur="آفیشل ٹورنامنٹ شیڈول، فکسچر اور نتائج یہاں شائع کیے جائیں گے۔">Official tournament schedules, fixtures and results will be published here.</p></div>
-  </div></section>
-
-  <section id="players"><div class="wrap">
-    <h2 class="title" data-en="Players & Development" data-ur="کھلاڑی اور ترقی">Players & Development</h2>
-    <p class="sub" data-en="Building opportunities for young football talent" data-ur="نوجوان فٹبال ٹیلنٹ کے لیے مواقع پیدا کرنا">Building opportunities for young football talent</p>
-    <div class="cards">
-      <article class="card"><div class="ico">🏆</div><h3 data-en="Player Records" data-ur="کھلاڑیوں کا ریکارڈ">Player Records</h3><p data-en="Organized player profiles and official records." data-ur="کھلاڑیوں کے منظم پروفائلز اور آفیشل ریکارڈ۔">Organized player profiles and official records.</p></article>
-      <article class="card"><div class="ico">🪪</div><h3 data-en="Player ID Cards" data-ur="پلیئر شناختی کارڈ">Player ID Cards</h3><p data-en="An identification system for approved registered players." data-ur="منظور شدہ رجسٹرڈ کھلاڑیوں کے لیے شناختی نظام۔">An identification system for approved registered players.</p></article>
-      <article class="card"><div class="ico">⚽</div><h3 data-en="Youth Development" data-ur="نوجوانوں کی ترقی">Youth Development</h3><p data-en="Encouraging young players and grassroots football." data-ur="نوجوان کھلاڑیوں اور بنیادی سطح کے فٹبال کی حوصلہ افزائی۔">Encouraging young players and grassroots football.</p></article>
-    </div>
-  </div></section>
-
-  <section class="form-area" id="register"><div class="wrap">
-    <h2 class="title" data-en="Registration & Requests" data-ur="رجسٹریشن اور درخواستیں">Registration & Requests</h2>
-    <p class="sub" data-en="Choose a request type and submit the details to the TFC committee." data-ur="درخواست کی قسم منتخب کریں اور تفصیلات ٹی ایف سی کمیٹی کو جمع کروائیں۔">Choose a request type and submit the details to the TFC committee.</p>
-    <form id="requestForm">
-      <div class="form-grid">
-        <div class="field"><label for="requestType" data-en="Request type" data-ur="درخواست کی قسم">Request type</label><select id="requestType" required><option value="Club Registration">Club Registration</option><option value="Player Registration">Player Registration</option><option value="Player Transfer">Player Transfer</option></select></div>
-        <div class="field"><label for="fullName" data-en="Applicant / Player name" data-ur="درخواست گزار / کھلاڑی کا نام">Applicant / Player name</label><input id="fullName" required maxlength="80" placeholder="Full name"></div>
-        <div class="field"><label for="clubName" data-en="Club name" data-ur="کلب کا نام">Club name</label><input id="clubName" maxlength="100" placeholder="Club name"></div>
-        <div class="field"><label for="phone" data-en="Mobile number" data-ur="موبائل نمبر">Mobile number</label><input id="phone" type="tel" required maxlength="25" placeholder="03XXXXXXXXX"></div>
-        <div class="field"><label for="age" data-en="Age (if player request)" data-ur="عمر (اگر کھلاڑی کی درخواست ہے)">Age (if player request)</label><input id="age" type="number" min="5" max="80" placeholder="Age"></div>
-        <div class="field"><label for="transferTo" data-en="Transfer to club (if applicable)" data-ur="نئے کلب کا نام (اگر ٹرانسفر ہے)">Transfer to club (if applicable)</label><input id="transferTo" maxlength="100" placeholder="New club"></div>
-        <div class="field full"><label for="message" data-en="Additional details" data-ur="مزید تفصیلات">Additional details</label><textarea id="message" maxlength="1000" placeholder="Write details here..."></textarea></div>
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-content">
+      <div class="eyebrow" data-en="The home of local football" data-ur="مقامی فٹبال کا مرکز">The home of local football</div>
+      <h2 data-en="Building the Future of <span>Football</span>" data-ur="فٹبال کے <span>روشن مستقبل</span> کی تعمیر">Building the Future of <span>Football</span></h2>
+      <p data-en="Bringing clubs, players, coaches and football lovers together to promote a stronger and more organized football community in Tandlianwala." data-ur="تاندلیانوالہ میں فٹبال کے فروغ اور مضبوط، منظم فٹبال کمیونٹی کے قیام کے لیے کلبز، کھلاڑیوں، کوچز اور شائقین کو ایک پلیٹ فارم پر جمع کرنا۔">Bringing clubs, players, coaches and football lovers together to promote a stronger and more organized football community in Tandlianwala.</p>
+      <div class="actions">
+        <a class="btn btn-gold" href="#join" data-en="Register with TFC →" data-ur="TFC میں رجسٹریشن کریں ←">Register with TFC →</a>
+        <a class="btn btn-outline" href="#about" data-en="Discover TFC" data-ur="TFC کے بارے میں جانیں">Discover TFC</a>
       </div>
-      <div class="form-actions"><button class="btn" type="submit" data-en="Submit Request" data-ur="درخواست جمع کروائیں">Submit Request</button></div>
-      <p class="hint" data-en="Demo form only: submissions are not sent to TFC or stored in a shared database yet. The secure online submission system will be connected in the next development stage." data-ur="یہ فی الحال ڈیمو فارم ہے: درخواست ٹی ایف سی کو نہیں بھیجی جاتی اور مشترکہ ڈیٹا بیس میں محفوظ نہیں ہوتی۔ محفوظ آن لائن نظام اگلے مرحلے میں منسلک کیا جائے گا۔">Demo form only: submissions are not sent to TFC or stored in a shared database yet. The secure online submission system will be connected in the next development stage.</p>
-      <div class="status" id="formStatus" role="status"></div>
-    </form>
-  </div></section>
+    </div>
+  </div>
+</section>
 
-  <section class="join"><div class="wrap">
-    <h2 class="title" data-en="Be Part of TFC" data-ur="ٹی ایف سی کا حصہ بنیں">Be Part of TFC</h2>
-    <p data-en="Together we can develop football, support our clubs and create opportunities for the next generation." data-ur="ہم مل کر فٹبال کو ترقی دے سکتے ہیں، اپنے کلبوں کی مدد کر سکتے ہیں اور نئی نسل کے لیے مواقع پیدا کر سکتے ہیں۔">Together we can develop football, support our clubs and create opportunities for the next generation.</p>
-    <a href="#contact" class="btn" data-en="Get in Touch" data-ur="رابطہ کریں">Get in Touch</a>
-  </div></section>
+<div class="stats">
+  <div class="container stats-grid">
+    <div class="stat"><strong>⚽</strong><span data-en="Football Development" data-ur="فٹبال کی ترقی">Football Development</span></div>
+    <div class="stat"><strong>🤝</strong><span data-en="Club Collaboration" data-ur="کلبز کا باہمی تعاون">Club Collaboration</span></div>
+    <div class="stat"><strong>🏆</strong><span data-en="Organized Tournaments" data-ur="منظم ٹورنامنٹس">Organized Tournaments</span></div>
+    <div class="stat"><strong>🌟</strong><span data-en="Youth Opportunities" data-ur="نوجوانوں کے مواقع">Youth Opportunities</span></div>
+  </div>
+</div>
 
-  <section id="contact" style="background:#fff"><div class="wrap">
-    <h2 class="title" data-en="Contact TFC" data-ur="ٹی ایف سی سے رابطہ">Contact TFC</h2>
-    <p class="sub" data-en="For official information, club membership and football activities." data-ur="آفیشل معلومات، کلب ممبرشپ اور فٹبال سرگرمیوں کے لیے رابطہ کریں۔">For official information, club membership and football activities.</p>
-    <div class="contact-panel"><h3 data-en="Tandlianwala Football Committee" data-ur="تاندلیانوالہ فٹبال کمیٹی">Tandlianwala Football Committee</h3><p data-en="Tandlianwala, Punjab, Pakistan" data-ur="تاندلیانوالہ، پنجاب، پاکستان">Tandlianwala, Punjab, Pakistan</p><p data-en="Official contact details will be added after confirmation." data-ur="آفیشل رابطہ کی تفصیلات تصدیق کے بعد شامل کی جائیں گی۔">Official contact details will be added after confirmation.</p></div>
-  </div></section>
+<section id="about">
+  <div class="container about-grid">
+    <div class="about-art">
+      <div class="big-crest">
+        <div class="stars">★ ★ ★</div>
+        <b>TFC</b>
+        <small>TANDLIANWALA FOOTBALL COMMITTEE</small>
+      </div>
+    </div>
+    <div class="about-copy">
+      <div class="eyebrow" data-en="Who we are" data-ur="ہم کون ہیں">Who we are</div>
+      <h3 data-en="About Tandlianwala Football Committee" data-ur="تاندلیانوالہ فٹبال کمیٹی کا تعارف">About Tandlianwala Football Committee</h3>
+      <p data-en="Tandlianwala Football Committee is a platform dedicated to the promotion, organization and development of football in the local community." data-ur="تاندلیانوالہ فٹبال کمیٹی مقامی سطح پر فٹبال کے فروغ، تنظیم اور ترقی کے لیے قائم ایک پلیٹ فارم ہے۔">Tandlianwala Football Committee is a platform dedicated to the promotion, organization and development of football in the local community.</p>
+      <p data-en="Our aim is to connect clubs and players, encourage young talent, support fair competition and create better opportunities for football." data-ur="ہمارا مقصد کلبز اور کھلاڑیوں کو جوڑنا، نوجوان ٹیلنٹ کی حوصلہ افزائی کرنا، منصفانہ مقابلوں کو فروغ دینا اور فٹبال کے بہتر مواقع پیدا کرنا ہے۔">Our aim is to connect clubs and players, encourage young talent, support fair competition and create better opportunities for football.</p>
+      <div class="feature-list">
+        <div class="feature" data-en="✓ Club Coordination" data-ur="✓ کلبز کے درمیان رابطہ">✓ Club Coordination</div>
+        <div class="feature" data-en="✓ Player Development" data-ur="✓ کھلاڑیوں کی ترقی">✓ Player Development</div>
+        <div class="feature" data-en="✓ Fair Competition" data-ur="✓ منصفانہ مقابلے">✓ Fair Competition</div>
+        <div class="feature" data-en="✓ Youth Promotion" data-ur="✓ نوجوانوں کی حوصلہ افزائی">✓ Youth Promotion</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="soft" id="clubs">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow" data-en="Our football network" data-ur="ہمارا فٹبال نیٹ ورک">Our football network</div>
+      <h2 data-en="Clubs & Membership" data-ur="کلبز اور ممبرشپ">Clubs & Membership</h2>
+      <p data-en="A platform for football clubs to connect, register and participate in organized activities." data-ur="فٹبال کلبز کے لیے رابطے، رجسٹریشن اور منظم سرگرمیوں میں شرکت کا پلیٹ فارم۔">A platform for football clubs to connect, register and participate in organized activities.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="card-icon">🏟️</div>
+        <h3 data-en="Club Registration" data-ur="کلب رجسٹریشن">Club Registration</h3>
+        <p data-en="Submit your club details for registration with the committee." data-ur="کمیٹی کے ساتھ رجسٹریشن کے لیے اپنے کلب کی تفصیلات جمع کروائیں۔">Submit your club details for registration with the committee.</p>
+        <a class="btn btn-green" href="#join" data-en="Register Club" data-ur="کلب رجسٹر کریں">Register Club</a>
+      </article>
+      <article class="card">
+        <div class="card-icon">📋</div>
+        <h3 data-en="Club Directory" data-ur="کلب ڈائریکٹری">Club Directory</h3>
+        <p data-en="The official list of approved clubs will be published here after verification." data-ur="منظور شدہ کلبز کی آفیشل فہرست تصدیق کے بعد یہاں شائع کی جائے گی۔">The official list of approved clubs will be published here after verification.</p>
+        <span class="status" data-en="Verification required" data-ur="تصدیق ضروری ہے">Verification required</span>
+      </article>
+      <article class="card">
+        <div class="card-icon">🤝</div>
+        <h3 data-en="Club Coordination" data-ur="کلب رابطہ کاری">Club Coordination</h3>
+        <p data-en="Support for communication and coordination between registered clubs." data-ur="رجسٹرڈ کلبز کے درمیان رابطے اور باہمی تعاون کا نظام۔">Support for communication and coordination between registered clubs.</p>
+        <a class="btn btn-green" href="#contact" data-en="Contact Committee" data-ur="کمیٹی سے رابطہ">Contact Committee</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="tournaments">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow" data-en="Football events" data-ur="فٹبال ایونٹس">Football events</div>
+      <h2 data-en="Tournaments & Competitions" data-ur="ٹورنامنٹس اور مقابلے">Tournaments & Competitions</h2>
+      <p data-en="Official tournament announcements, fixtures and results will be shared in this section." data-ur="آفیشل ٹورنامنٹس کے اعلانات، شیڈول اور نتائج اس سیکشن میں شیئر کیے جائیں گے۔">Official tournament announcements, fixtures and results will be shared in this section.</p>
+    </div>
+    <div class="cards">
+      <article class="card tournament-card">
+        <span class="status" data-en="Coming soon" data-ur="جلد آنے والا ہے">Coming soon</span>
+        <div class="card-icon">🏆</div>
+        <h3 data-en="Upcoming Tournaments" data-ur="آنے والے ٹورنامنٹس">Upcoming Tournaments</h3>
+        <p data-en="Tournament dates and registration details will be announced by the committee." data-ur="ٹورنامنٹ کی تاریخوں اور رجسٹریشن کی تفصیلات کمیٹی کی جانب سے جاری کی جائیں گی۔">Tournament dates and registration details will be announced by the committee.</p>
+      </article>
+      <article class="card tournament-card">
+        <span class="status" data-en="Updates" data-ur="اپ ڈیٹس">Updates</span>
+        <div class="card-icon">📅</div>
+        <h3 data-en="Fixtures & Schedule" data-ur="فکسچر اور شیڈول">Fixtures & Schedule</h3>
+        <p data-en="Match fixtures, venues and schedules will be published here." data-ur="میچز کے فکسچر، مقامات اور شیڈول یہاں شائع کیے جائیں گے۔">Match fixtures, venues and schedules will be published here.</p>
+      </article>
+      <article class="card tournament-card">
+        <span class="status" data-en="Updates" data-ur="اپ ڈیٹس">Updates</span>
+        <div class="card-icon">📊</div>
+        <h3 data-en="Results & Standings" data-ur="نتائج اور پوائنٹس ٹیبل">Results & Standings</h3>
+        <p data-en="Tournament results, standings and match reports will appear here." data-ur="ٹورنامنٹ کے نتائج، پوائنٹس ٹیبل اور میچ رپورٹس یہاں دستیاب ہوں گی۔">Tournament results, standings and match reports will appear here.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="soft" id="players">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow" data-en="Football talent" data-ur="فٹبال کا ٹیلنٹ">Football talent</div>
+      <h2 data-en="Players & Legends" data-ur="کھلاڑی اور لیجنڈز">Players & Legends</h2>
+      <p data-en="Recognizing the players who represent football history, talent and achievement." data-ur="فٹبال کی تاریخ، ٹیلنٹ اور کامیابیوں کی نمائندگی کرنے والے کھلاڑیوں کو خراجِ تحسین۔">Recognizing the players who represent football history, talent and achievement.</p>
+    </div>
+
+    <h3 style="color:var(--green);margin-bottom:18px" data-en="Veteran Legends — National & International" data-ur="سینئر لیجنڈز — قومی اور بین الاقوامی">Veteran Legends — National & International</h3>
+    <div class="cards" style="margin-bottom:35px">
+      <article class="card player-card">
+        <div class="player-avatar">★</div>
+        <h3 data-en="Legend Profile" data-ur="لیجنڈ پروفائل">Legend Profile</h3>
+        <div class="role" data-en="National Legend" data-ur="قومی لیجنڈ">National Legend</div>
+        <p data-en="Verified name, photograph and achievements will be added here." data-ur="تصدیق شدہ نام، تصویر اور کارنامے یہاں شامل کیے جائیں گے۔">Verified name, photograph and achievements will be added here.</p>
+        <div class="player-placeholder" data-en="Profile awaiting committee approval" data-ur="کمیٹی کی منظوری کا انتظار ہے">Profile awaiting committee approval</div>
+      </article>
+      <article class="card player-card">
+        <div class="player-avatar">★</div>
+        <h3 data-en="Legend Profile" data-ur="لیجنڈ پروفائل">Legend Profile</h3>
+        <div class="role" data-en="International Legend" data-ur="بین الاقوامی لیجنڈ">International Legend</div>
+        <p data-en="Verified name, photograph and achievements will be added here." data-ur="تصدیق شدہ نام، تصویر اور کارنامے یہاں شامل کیے جائیں گے۔">Verified name, photograph and achievements will be added here.</p>
+        <div class="player-placeholder" data-en="Profile awaiting committee approval" data-ur="کمیٹی کی منظوری کا انتظار ہے">Profile awaiting committee approval</div>
+      </article>
+      <article class="card player-card">
+        <div class="player-avatar">★</div>
+        <h3 data-en="Legend Profile" data-ur="لیجنڈ پروفائل">Legend Profile</h3>
+        <div class="role" data-en="Local Legend" data-ur="مقامی لیجنڈ">Local Legend</div>
+        <p data-en="Verified name, photograph and achievements will be added here." data-ur="تصدیق شدہ نام، تصویر اور کارنامے یہاں شامل کیے جائیں گے۔">Verified name, photograph and achievements will be added here.</p>
+        <div class="player-placeholder" data-en="Profile awaiting committee approval" data-ur="کمیٹی کی منظوری کا انتظار ہے">Profile awaiting committee approval</div>
+      </article>
+    </div>
+
+    <h3 style="color:var(--green);margin-bottom:18px" data-en="Current National & International Players" data-ur="موجودہ قومی اور بین الاقوامی کھلاڑی">Current National & International Players</h3>
+    <div class="cards">
+      <article class="card player-card">
+        <div class="player-avatar">⚽</div>
+        <h3 data-en="Player Profile" data-ur="کھلاڑی پروفائل">Player Profile</h3>
+        <div class="role" data-en="National Player" data-ur="قومی کھلاڑی">National Player</div>
+        <p data-en="Club / Institution: To be verified" data-ur="کلب / ادارہ: تصدیق ہونا باقی">Club / Institution: To be verified</p>
+      </article>
+      <article class="card player-card">
+        <div class="player-avatar">⚽</div>
+        <h3 data-en="Player Profile" data-ur="کھلاڑی پروفائل">Player Profile</h3>
+        <div class="role" data-en="International Player" data-ur="بین الاقوامی کھلاڑی">International Player</div>
+        <p data-en="Club / Institution: To be verified" data-ur="کلب / ادارہ: تصدیق ہونا باقی">Club / Institution: To be verified</p>
+      </article>
+      <article class="card player-card">
+        <div class="player-avatar">⚽</div>
+        <h3 data-en="Player Profile" data-ur="کھلاڑی پروفائل">Player Profile</h3>
+        <div class="role" data-en="Emerging Talent" data-ur="ابھرتا ہوا ٹیلنٹ">Emerging Talent</div>
+        <p data-en="Club / Institution: To be verified" data-ur="کلب / ادارہ: تصدیق ہونا باقی">Club / Institution: To be verified</p>
+      </article>
+    </div>
+
+    <div class="empty-note" style="margin-top:22px" data-en="Player names, photos, clubs and achievements will be published after verification by TFC." data-ur="کھلاڑیوں کے نام، تصاویر، کلبز اور کارنامے TFC کی تصدیق کے بعد شائع کیے جائیں گے۔">Player names, photos, clubs and achievements will be published after verification by TFC.</div>
+  </div>
+</section>
+
+<section id="join">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow" data-en="Become part of TFC" data-ur="TFC کا حصہ بنیں">Become part of TFC</div>
+      <h2 data-en="Registration & Applications" data-ur="رجسٹریشن اور درخواستیں">Registration & Applications</h2>
+      <p data-en="Submit an application. The committee will review it according to its rules and approval process." data-ur="اپنی درخواست جمع کروائیں۔ کمیٹی اپنے قواعد اور منظوری کے طریقہ کار کے مطابق اس کا جائزہ لے گی۔">Submit an application. The committee will review it according to its rules and approval process.</p>
+    </div>
+
+    <div class="forms-wrap">
+      <form class="form-card" id="clubForm">
+        <h3 data-en="Club Registration" data-ur="کلب رجسٹریشن">Club Registration</h3>
+        <p data-en="Register your football club for committee review." data-ur="کمیٹی کے جائزے کے لیے اپنے فٹبال کلب کی رجسٹریشن کروائیں۔">Register your football club for committee review.</p>
+        <div class="form-grid">
+          <div class="field full">
+            <label data-en="Club Name *" data-ur="کلب کا نام *">Club Name *</label>
+            <input name="clubName" required maxlength="100" placeholder="Enter club name">
+          </div>
+          <div class="field">
+            <label data-en="Club Manager *" data-ur="کلب منیجر *">Club Manager *</label>
+            <input name="manager" required maxlength="80">
+          </div>
+          <div class="field">
+            <label data-en="Contact Number *" data-ur="رابطہ نمبر *">Contact Number *</label>
+            <input name="phone" required type="tel" maxlength="25">
+          </div>
+          <div class="field full">
+            <label data-en="Area / Location *" data-ur="علاقہ / مقام *">Area / Location *</label>
+            <input name="location" required maxlength="120">
+          </div>
+          <div class="field full">
+            <label data-en="Additional Information" data-ur="مزید معلومات">Additional Information</label>
+            <textarea name="details" maxlength="500"></textarea>
+          </div>
+        </div>
+        <button class="btn btn-green" type="submit" data-en="Submit Club Application" data-ur="کلب کی درخواست جمع کروائیں">Submit Club Application</button>
+      </form>
+
+      <form class="form-card" id="playerForm">
+        <h3 data-en="Player Registration" data-ur="پلیئر رجسٹریشن">Player Registration</h3>
+        <p data-en="Submit your details for player registration." data-ur="پلیئر رجسٹریشن کے لیے اپنی تفصیلات جمع کروائیں۔">Submit your details for player registration.</p>
+        <div class="form-grid">
+          <div class="field">
+            <label data-en="Player Full Name *" data-ur="کھلاڑی کا مکمل نام *">Player Full Name *</label>
+            <input name="playerName" required maxlength="100">
+          </div>
+          <div class="field">
+            <label data-en="Father's Name *" data-ur="والد کا نام *">Father's Name *</label>
+            <input name="fatherName" required maxlength="100">
+          </div>
+          <div class="field">
+            <label data-en="Date of Birth *" data-ur="تاریخ پیدائش *">Date of Birth *</label>
+            <input name="dob" type="date" required>
+          </div>
+          <div class="field">
+            <label data-en="Contact Number *" data-ur="رابطہ نمبر *">Contact Number *</label>
+            <input name="phone" type="tel" required maxlength="25">
+          </div>
+          <div class="field">
+            <label data-en="Playing Position" data-ur="کھیلنے کی پوزیشن">Playing Position</label>
+            <select name="position">
+              <option value="">Select position</option>
+              <option>Goalkeeper</option><option>Defender</option>
+              <option>Midfielder</option><option>Forward</option>
+            </select>
+          </div>
+          <div class="field">
+            <label data-en="Current Club" data-ur="موجودہ کلب">Current Club</label>
+            <input name="club" maxlength="100">
+          </div>
+          <div class="field full">
+            <label data-en="Area / Address *" data-ur="علاقہ / پتہ *">Area / Address *</label>
+            <input name="address" required maxlength="180">
+          </div>
+        </div>
+        <button class="btn btn-green" type="submit" data-en="Submit Player Application" data-ur="پلیئر درخواست جمع کروائیں">Submit Player Application</button>
+      </form>
+
+      <form class="form-card" id="transferForm">
+        <h3 data-en="Player Transfer Request" data-ur="پلیئر ٹرانسفر درخواست">Player Transfer Request</h3>
+        <p data-en="Transfer requests are subject to committee review and approval." data-ur="پلیئر ٹرانسفر کی درخواست کمیٹی کے جائزے اور منظوری سے مشروط ہے۔">Transfer requests are subject to committee review and approval.</p>
+        <div class="form-grid">
+          <div class="field full">
+            <label data-en="Player Full Name *" data-ur="کھلاڑی کا مکمل نام *">Player Full Name *</label>
+            <input name="playerName" required maxlength="100">
+          </div>
+          <div class="field">
+            <label data-en="Current Club *" data-ur="موجودہ کلب *">Current Club *</label>
+            <input name="currentClub" required maxlength="100">
+          </div>
+          <div class="field">
+            <label data-en="New Club *" data-ur="نیا کلب *">New Club *</label>
+            <input name="newClub" required maxlength="100">
+          </div>
+          <div class="field">
+            <label data-en="Contact Number *" data-ur="رابطہ نمبر *">Contact Number *</label>
+            <input name="phone" required type="tel" maxlength="25">
+          </div>
+          <div class="field">
+            <label data-en="Player ID (if available)" data-ur="پلیئر آئی ڈی (اگر موجود ہو)">Player ID (if available)</label>
+            <input name="playerId" maxlength="50">
+          </div>
+          <div class="field full">
+            <label data-en="Reason for Transfer" data-ur="ٹرانسفر کی وجہ">Reason for Transfer</label>
+            <textarea name="reason" maxlength="500"></textarea>
+          </div>
+        </div>
+        <button class="btn btn-green" type="submit" data-en="Submit Transfer Request" data-ur="ٹرانسفر درخواست جمع کروائیں">Submit Transfer Request</button>
+      </form>
+
+      <div class="form-card">
+        <h3 data-en="Player ID Cards" data-ur="پلیئر شناختی کارڈ">Player ID Cards</h3>
+        <p data-en="Digital and printable player ID cards will be issued after registration approval and identity verification." data-ur="رجسٹریشن کی منظوری اور شناخت کی تصدیق کے بعد ڈیجیٹل اور پرنٹ ایبل پلیئر آئی ڈی کارڈ جاری کیے جائیں گے۔">Digital and printable player ID cards will be issued after registration approval and identity verification.</p>
+        <div class="card-icon">🪪</div>
+        <div class="notice" data-en="ID card generation is planned for the next development stage. No official card is issued by this demo website." data-ur="آئی ڈی کارڈ بنانے کا نظام اگلے مرحلے میں تیار کیا جائے گا۔ اس ڈیمو ویب سائٹ سے کوئی آفیشل کارڈ جاری نہیں ہوتا۔">ID card generation is planned for the next development stage. No official card is issued by this demo website.</div>
+      </div>
+    </div>
+
+    <div class="notice" style="margin-top:24px" data-en="Demo notice: These forms save submissions only in this browser on this device. They do not send applications to TFC or create official registrations. Do not enter sensitive personal documents or confidential information." data-ur="ڈیمو نوٹس: یہ فارم درخواستیں صرف اسی ڈیوائس کے اسی براؤزر میں محفوظ کرتے ہیں۔ درخواستیں TFC کو آن لائن نہیں بھیجی جاتیں اور نہ ہی آفیشل رجسٹریشن ہوتی ہے۔ حساس دستاویزات یا خفیہ معلومات درج نہ کریں۔">Demo notice: These forms save submissions only in this browser on this device. They do not send applications to TFC or create official registrations. Do not enter sensitive personal documents or confidential information.</div>
+  </div>
+</section>
+
+<section class="soft" id="contact">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow" data-en="Get in touch" data-ur="رابطہ کریں">Get in touch</div>
+      <h2 data-en="Contact TFC" data-ur="TFC سے رابطہ">Contact TFC</h2>
+      <p data-en="For club registration, player matters, tournaments and official inquiries." data-ur="کلب رجسٹریشن، پلیئر معاملات، ٹورنامنٹس اور آفیشل معلومات کے لیے رابطہ کریں۔">For club registration, player matters, tournaments and official inquiries.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-box">
+        <h3 data-en="Tandlianwala Football Committee" data-ur="تاندلیانوالہ فٹبال کمیٹی">Tandlianwala Football Committee</h3>
+        <p>📍 <span data-en="Tandlianwala, Faisalabad, Punjab, Pakistan" data-ur="تاندلیانوالہ، فیصل آباد، پنجاب، پاکستان">Tandlianwala, Faisalabad, Punjab, Pakistan</span></p>
+        <p>⚽ <span data-en="Official football committee platform" data-ur="فٹبال کمیٹی کا آفیشل پلیٹ فارم">Official football committee platform</span></p>
+        <p>✉️ <span data-en="Official contact details will be added after confirmation." data-ur="آفیشل رابطہ تفصیلات تصدیق کے بعد شامل کی جائیں گی۔">Official contact details will be added after confirmation.</span></p>
+      </div>
+      <div class="form-card">
+        <h3 data-en="Send an Inquiry" data-ur="اپنا پیغام بھیجیں">Send an Inquiry</h3>
+        <p data-en="Leave a message for the committee." data-ur="کمیٹی کے لیے اپنا پیغام درج کریں۔">Leave a message for the committee.</p>
+        <form id="contactForm">
+          <div class="form-grid">
+            <div class="field full">
+              <label data-en="Your Name *" data-ur="آپ کا نام *">Your Name *</label>
+              <input name="name" required maxlength="100">
+            </div>
+            <div class="field full">
+              <label data-en="Contact Number or Email *" data-ur="رابطہ نمبر یا ای میل *">Contact Number or Email *</label>
+              <input name="contact" required maxlength="120">
+            </div>
+            <div class="field full">
+              <label data-en="Message *" data-ur="پیغام *">Message *</label>
+              <textarea name="message" required maxlength="1000"></textarea>
+            </div>
+          </div>
+          <button class="btn btn-green" type="submit" data-en="Save Message" data-ur="پیغام محفوظ کریں">Save Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
-<footer><strong>TFC | Tandlianwala Football Committee</strong><hr class="rule"><p data-en="Promoting Football • Developing Talent • Building Community" data-ur="فٹبال کا فروغ • ٹیلنٹ کی ترقی • کمیونٹی کی تعمیر">Promoting Football • Developing Talent • Building Community</p><p>© <span id="year"></span> TFC. All Rights Reserved.</p></footer>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>TFC — Tandlianwala Football Committee</h3>
+        <p data-en="Working together for the growth and development of football in Tandlianwala." data-ur="تاندلیانوالہ میں فٹبال کی ترقی اور فروغ کے لیے مل کر کام کرنا۔">Working together for the growth and development of football in Tandlianwala.</p>
+      </div>
+      <div>
+        <h4 data-en="Quick Links" data-ur="اہم لنکس">Quick Links</h4>
+        <a href="#about" data-en="About TFC" data-ur="تعارف">About TFC</a>
+        <a href="#clubs" data-en="Clubs" data-ur="کلبز">Clubs</a>
+        <a href="#tournaments" data-en="Tournaments" data-ur="ٹورنامنٹس">Tournaments</a>
+      </div>
+      <div>
+        <h4 data-en="Membership" data-ur="ممبرشپ">Membership</h4>
+        <a href="#join" data-en="Club Registration" data-ur="کلب رجسٹریشن">Club Registration</a>
+        <a href="#join" data-en="Player Registration" data-ur="پلیئر رجسٹریشن">Player Registration</a>
+        <a href="#join" data-en="Player Transfer" data-ur="پلیئر ٹرانسفر">Player Transfer</a>
+      </div>
+    </div>
+    <div class="copyright">
+      © <span id="year"></span> Tandlianwala Football Committee. <span data-en="All rights reserved." data-ur="تمام حقوق محفوظ ہیں۔">All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-  let currentLanguage = "en";
-  const languageButton = document.getElementById("languageBtn");
-  function setLanguage(language) {
-    currentLanguage = language;
-    document.documentElement.lang = language;
-    document.documentElement.dir = language === "ur" ? "rtl" : "ltr";
-    document.querySelectorAll("[data-en][data-ur]").forEach(element => {
-      element.textContent = element.getAttribute("data-" + language);
-    });
-    languageButton.textContent = language === "en" ? "اردو" : "English";
-  }
-  languageButton.addEventListener("click", () => setLanguage(currentLanguage === "en" ? "ur" : "en"));
+(function(){
+  const nav = document.getElementById("mainNav");
+  const menuButton = document.getElementById("menuToggle");
+  const langButton = document.getElementById("langToggle");
+  const toast = document.getElementById("toast");
+  let language = "en";
+  let toastTimer;
+
   document.getElementById("year").textContent = new Date().getFullYear();
 
-  // Front-end demonstration only. No information is transmitted or saved.
-  document.getElementById("requestForm").addEventListener("submit", event => {
-    event.preventDefault();
-    const status = document.getElementById("formStatus");
-    const english = currentLanguage === "en";
-    status.textContent = english
-      ? "Demo only: the form is working visually, but no request has been sent. Online submission will be enabled after the secure database is connected."
-      : "یہ صرف ڈیمو ہے: فارم ظاہری طور پر کام کر رہا ہے، لیکن درخواست بھیجی نہیں گئی۔ محفوظ ڈیٹا بیس منسلک ہونے کے بعد آن لائن درخواست فعال ہوگی۔";
-    status.style.display = "block";
+  menuButton.addEventListener("click", function(){
+    nav.classList.toggle("open");
+    menuButton.setAttribute("aria-expanded", nav.classList.contains("open"));
   });
+
+  nav.querySelectorAll("a").forEach(function(link){
+    link.addEventListener("click", function(){
+      nav.classList.remove("open");
+      menuButton.setAttribute("aria-expanded","false");
+    });
+  });
+
+  function showToast(message){
+    toast.textContent = message;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){
+      toast.classList.remove("show");
+    }, 3500);
+  }
+
+  function setLanguage(lang){
+    language = lang;
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ur" ? "rtl" : "ltr";
+
+    document.querySelectorAll("[data-en][data-ur]").forEach(function(element){
+      element.innerHTML = element.getAttribute("data-" + lang);
+    });
+
+    langButton.textContent = lang === "en" ? "اردو" : "English";
+  }
+
+  langButton.addEventListener("click", function(){
+    setLanguage(language === "en" ? "ur" : "en");
+  });
+
+  function saveDemo(form, storageKey, successEnglish, successUrdu){
+    form.addEventListener("submit", function(event){
+      event.preventDefault();
+
+      if(!form.reportValidity()) return;
+
+      const data = Object.fromEntries(new FormData(form).entries());
+      data.submittedAt = new Date().toISOString();
+
+      try{
+        const existing = JSON.parse(localStorage.getItem(storageKey) || "[]");
+        existing.push(data);
+        localStorage.setItem(storageKey, JSON.stringify(existing));
+        form.reset();
+        showToast(language === "ur" ? successUrdu : successEnglish);
+      }catch(error){
+        showToast(language === "ur"
+          ? "ڈیٹا محفوظ نہیں ہو سکا۔ براہِ کرم براؤزر کی اسٹوریج چیک کریں۔"
+          : "Could not save data. Please check browser storage.");
+      }
+    });
+  }
+
+  saveDemo(
+    document.getElementById("clubForm"),
+    "tfc_demo_club_applications",
+    "Demo club application saved on this device only.",
+    "کلب کی ڈیمو درخواست صرف اسی ڈیوائس میں محفوظ ہو گئی۔"
+  );
+
+  saveDemo(
+    document.getElementById("playerForm"),
+    "tfc_demo_player_applications",
+    "Demo player application saved on this device only.",
+    "پلیئر کی ڈیمو درخواست صرف اسی ڈیوائس میں محفوظ ہو گئی۔"
+  );
+
+  saveDemo(
+    document.getElementById("transferForm"),
+    "tfc_demo_transfer_requests",
+    "Demo transfer request saved on this device only.",
+    "ٹرانسفر کی ڈیمو درخواست صرف اسی ڈیوائس میں محفوظ ہو گئی۔"
+  );
+
+  saveDemo(
+    document.getElementById("contactForm"),
+    "tfc_demo_contact_messages",
+    "Demo message saved on this device only.",
+    "ڈیمو پیغام صرف اسی ڈیوائس میں محفوظ ہو گیا۔"
+  );
+
+  setLanguage("en");
+})();
 </script>
 </body>
 </html>
