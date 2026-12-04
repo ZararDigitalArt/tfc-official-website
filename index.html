@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tandlianwala Football Committee | TFC</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f7f4;
+  color: #183c2c;
+}
+header {
+  background: #063e2c;
+  color: white;
+  padding: 20px;
+  border-bottom: 5px solid #d6b63c;
+}
+.nav {
+  max-width: 1100px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.crest {
+  border: 2px solid #d6b63c;
+  color: #e6c84d;
+  padding: 12px;
+  border-radius: 14px;
+  font-size: 24px;
+  font-weight: bold;
+}
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 8px;
+}
+button {
+  background: #d6b63c;
+  border: 0;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.hero {
+  text-align: center;
+  padding: 100px 20px;
+  background: linear-gradient(135deg,#075638,#08734a);
+  color: white;
+}
+.hero h1 {
+  font-size: 42px;
+  margin: 20px 0;
+}
+.hero p {
+  font-size: 18px;
+  line-height: 1.8;
+  max-width: 700px;
+  margin: auto;
+}
+section {
+  max-width: 1100px;
+  margin: auto;
+  padding: 65px 20px;
+}
+h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #075638;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 20px;
+}
+.card {
+  background: white;
+  padding: 28px;
+  border-radius: 12px;
+  box-shadow: 0 3px 15px #00000012;
+  text-align: center;
+}
+.card h3 {
+  margin-bottom: 12px;
+  color: #075638;
+}
+.about {
+  text-align: center;
+  line-height: 2;
+}
+.contact {
+  background: #e8efe9;
+  border-radius: 15px;
+  text-align: center;
+}
+footer {
+  background: #063e2c;
+  color: white;
+  text-align: center;
+  padding: 25px;
+  border-top: 4px solid #d6b63c;
+}
+.urdu {
+  display: none;
+  direction: rtl;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="nav">
+  <div class="logo">
+    <div class="crest">TFC</div>
+    <div>
+      <h2 style="color:#fff;margin:0">Tandlianwala Football Committee</h2>
+      <small>Official Football Organization</small>
+    </div>
+  </div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#clubs">Clubs</a>
+    <a href="#contact">Contact</a>
+    <button onclick="toggleLanguage()">اردو</button>
+  </nav>
+</div>
+</header>
+
+<div class="hero" id="home">
+  <p style="color:#e6c84d;letter-spacing:4px">
+    TFC OFFICIAL WEBSITE
+  </p>
+  <h1>Welcome to TFC</h1>
+  <p>
+    Promoting Football, Developing Talent and
+    Building a Strong Football Community in
+    Tandlianwala.
+  </p>
+</div>
+
+<section id="about">
+  <h2 class="english">About TFC</h2>
+  <h2 class="urdu">ٹی ایف سی کے بارے میں</h2>
+
+  <div class="about english">
+    <p>
+      Tandlianwala Football Committee is dedicated
+      to promoting football, supporting local clubs,
+      developing young talent and organizing
+      professional football activities.
+    </p>
+  </div>
+
+  <div class="about urdu">
+    <p>
+      تاندلیانوالہ فٹ بال کمیٹی کا مقصد فٹ بال کا فروغ،
+      مقامی کلبوں کی سرپرستی، نوجوان کھلاڑیوں کی
+      تربیت اور کھیلوں کی سرگرمیوں کو منظم کرنا ہے۔
+    </p>
+  </div>
+</section>
+
+<section id="clubs">
+  <h2>Our Activities</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Football Clubs</h3>
+      <p>Supporting registered football clubs.</p>
+    </div>
+    <div class="card">
+      <h3>Tournaments</h3>
+      <p>Organizing local football competitions.</p>
+    </div>
+    <div class="card">
+      <h3>Player Development</h3>
+      <p>Promoting young football talent.</p>
+    </div>
+    <div class="card">
+      <h3>Referees</h3>
+      <p>Supporting fair and professional football.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <h2>Contact TFC</h2>
+  <p>Tandlianwala, Faisalabad, Punjab, Pakistan</p>
+  <p>Official Website of Tandlianwala Football Committee</p>
+</section>
+
+<footer>
+  <p>© 2026 Tandlianwala Football Committee (TFC)</p>
+  <p>All Rights Reserved.</p>
+</footer>
+
+<script>
+function toggleLanguage() {
+  document.querySelectorAll('.english').forEach(el => {
+    el.style.display =
+      el.style.display === 'none' ? '' : 'none';
+  });
+
+  document.querySelectorAll('.urdu').forEach(el => {
+    el.style.display =
+      el.style.display === 'block' ? 'none' : 'block';
+  });
+}
+</script>
+
+</body>
+</html>
