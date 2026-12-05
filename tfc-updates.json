@@ -1,0 +1,36 @@
+{
+  "ticker_en": "WELCOME TO THE OFFICIAL TFC WEBSITE • Latest news, match announcements and committee updates •",
+  "ticker_ur": "ٹی ایف سی کی آفیشل ویب سائٹ پر خوش آمدید • تازہ خبریں، میچوں کے اعلانات اور کمیٹی کی اطلاعات یہاں دیکھیں •",
+  "slides": [
+    {
+      "category_en": "WELCOME",
+      "category_ur": "خوش آمدید",
+      "title_en": "Welcome to TFC Official Website",
+      "title_ur": "ٹی ایف سی کی آفیشل ویب سائٹ پر خوش آمدید",
+      "text_en": "Welcome to the official digital platform of Tandlianwala Football Committee. Follow official committee announcements, match updates, tournament news, registrations and community activities here.",
+      "text_ur": "تاندلیانوالہ فٹبال کمیٹی کے آفیشل ڈیجیٹل پلیٹ فارم پر آپ کو دل کی گہرائیوں سے خوش آمدید کہتے ہیں۔ یہاں کمیٹی کے سرکاری اعلانات، میچ اپڈیٹس، ٹورنامنٹ کی خبریں، کلب رجسٹریشن اور فٹبال سرگرمیوں کی تازہ معلومات حاصل کریں۔",
+      "image": ""
+    }
+  ],
+  "news": [
+    {
+      "category_en": "ANNOUNCEMENT",
+      "category_ur": "اعلان",
+      "title_en": "TFC Official News",
+      "title_ur": "ٹی ایف سی کی سرکاری خبر",
+      "text_en": "Add committee-approved news here. Replace this sample with your actual announcement.",
+      "text_ur": "کمیٹی سے منظور شدہ خبر یہاں شامل کریں۔ اس نمونے کی جگہ اپنا اصل اعلان لکھیں۔",
+      "date": "",
+      "image": ""
+    }
+  ],
+  "ads": [
+    {
+      "name": "TFC Advertising Space",
+      "description": "Approved local business and tournament sponsor advertisements will appear here.",
+      "phone": "",
+      "link": "",
+      "image": ""
+    }
+  ]
+}
